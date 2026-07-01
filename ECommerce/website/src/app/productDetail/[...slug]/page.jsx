@@ -8,6 +8,7 @@ import BreadCrum from '../../common/BreadCrum';
 import { useParams } from 'next/navigation';
 import axios from 'axios';
 import Cookies from 'js-cookie';
+import Link from 'next/link';
 
 
 export default function page() {
@@ -28,7 +29,6 @@ export default function page() {
 
     // console.log(productslug)
 
-
     useEffect(() => {
         axios.get(`http://localhost:5200/api/viewProduct/viewWebsiteProduct/${productslug}`)
             .then((ress) => {
@@ -44,20 +44,27 @@ export default function page() {
                 // setFilepath(ress.data.filepath)
 
                 setAllProduct(ress.data.data)
-
             })
     }, [])
-    
-    console.log(storeAllProduct)
+
+    console.log(storeProduct.subCategory?.subCategoryName)
 
     let RelatedProductArray = storeAllProduct.filter((v) => {
-        return true
+        return v.subCategory?.subCategoryName == storeProduct.subCategory?.subCategoryName // RelatedProductArray will contain all the products whose subCategoryName is Sofas
+    })
+
+    // console.log(RelatedProductArray);
+
+    let UpsellProductArray = storeAllProduct.filter((v) => {
+        return v.subCategory?.subCategoryName == storeProduct.subCategory?.subCategoryName && v.topRated == true // UpsellProductArray will contain all the products whose subCategoryName is Sofas and topRated is true
     })
 
 
-    // console.log(storeProduct)
-    // console.log(storeFilepath)
-    // console.log(storeProduct.parentCategory?.parentCategoryName);
+
+    // what are upsell products for any ecommerce site  --> up
+
+
+    console.log(UpsellProductArray);
 
 
     let addTocart = () => {
@@ -161,15 +168,15 @@ export default function page() {
 
 
                         <p className='my-5'>Estimate Delivery Days: "40-45" Days</p>
-                 
+
                         <div className=''>
 
-                          
+
                             <div className='bg-[#C09578] text-white text-[15px] px-6 py-3 mb-2 rounded-full flex justify-center items-center'>
                                 Material :  {storeProduct.material?.materialName}
                             </div>
 
-                        
+
                             <div className='my-3  grid grid-cols-2 gap-5 ' >
                                 <div className='bg-[#C09578] text-[15px] px-5 py-2 my-2 rounded-full flex justify-center items-center ' >Colour Name :  {storeProduct.color?.colorName}</div>
                                 <div
@@ -209,57 +216,33 @@ export default function page() {
                 </div>
 
                 <Slider {...settings2} className="relative">
-                    <div className='p-1 shadow-[0px_0px_10px_4px_rgba(204,204,204,0.8)]  '>
-                        <div className="max-w-sm bg-white border border-gray-200   ">
-                            <div>
-                                <img className='w-[100%]' src="/Images/Component1_1.jpg" alt="" />
+                    {RelatedProductArray.map((v) => {
+                        return (
+                            <div className='p-1 shadow-[0px_0px_10px_4px_rgba(204,204,204,0.8)]'>
+                                <div className="max-w-[300px] bg-white border border-gray-200">
+                                    <Link href={`/productDetail/${v.slug}`}>
+                                    <div>
+                                        <img className='w-full h-[200px] object-cover' src={`${storeFilepath}${v.backImage}`} alt="" />
+                                    </div>
+                                    </Link>
+                                    <div className="p-5">
+                                        <p className="text-center font-normal">{v.productName}</p>
+                                        <h5 className='text-center text-[17px] font-medium mt-3 pb-3 border-b-1 border-gray-200'>{v.subCategory?.subCategoryName}</h5>
+                                    </div>
+                                    <div className='flex justify-center gap-5'>
+                                        <p className='text-center line-through'>{v.sellingPrice}</p>
+                                        <p className='text-center text-[#C09578]'>{v.actualPrice}</p>
+                                    </div>
+                                    <div className='grid grid-cols-[30%_70%] gap-2 mx-5 my-2'>
+                                        <button className='bg-[#F1F1F1] px-2 py-2 text-center hover:bg-[#C09578] duration-800'><FaRegHeart className='text-xl inline-block font-bold' /></button>
+                                        <button className='bg-[#F1F8F1] text-center px-2 py-2 hover:bg-[#C09578] duration-800'>Add to cart</button>
+                                    </div>
+                                </div>
                             </div>
-                            <div className="p-5">
-                                <p className=" text-center font-normal ">Nest of Tables</p>
-                                <h5 className=' text-center text-[17px] font-medium mt-3 pb-3 border-b-1 border-gray-200 '>Caroline study tables</h5>
-                            </div>
-                            <div className='flex justify-center gap-5'>
-                                <p className='text-center line-through' >
-                                    Rs.3,000
-                                </p>
-                                <p className='text-center text-[#C09578]'>
-                                    Rs.2,500
-                                </p>
-                            </div>
-                            <div className='grid grid-cols-[30%_70%] gap-2 mx-5 my-2  '>
-                                <button className='bg-[#F1F1F1] px-2 py-2 text-center hover:bg-[#C09578] duration-800 ' ><FaRegHeart className='text-xl inline-block font-bold' /></button>
-                                <button className='bg-[#F1F1F1] text-center px-2 py-2 hover:bg-[#C09578] duration-800'>Add to cart</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className='p-1 shadow-[0px_0px_10px_4px_rgba(204,204,204,0.8)] '>
-                        <div className="max-w-sm bg-white border border-gray-200   ">
-                            <div>
-                                <img className='w-[100%]' src="/Images/Component1_1.jpg" alt="" />
-                            </div>
-                            <div className="p-5">
-                                <p className=" text-center font-normal ">Nest of Tables</p>
-                                <h5 className=' text-center text-[17px] font-medium mt-3 pb-3 border-b-1 border-gray-200 '>Caroline study tables</h5>
-                            </div>
-                            <div className='flex justify-center gap-5'>
-                                <p className='text-center line-through' >
-                                    Rs.3,000
-                                </p>
-                                <p className='text-center text-[#C09578]'>
-                                    Rs.2,500
-                                </p>
-                            </div>
-                            <div className='grid grid-cols-[30%_70%] gap-2 mx-5 my-2  '>
-                                <button className='bg-[#F1F1F1] px-2 py-2 text-center hover:bg-[#C09578] duration-800 ' ><FaRegHeart className='text-xl inline-block font-bold' /></button>
-                                <button className='bg-[#F1F1F1] text-center px-2 py-2 hover:bg-[#C09578] duration-800'>Add to cart</button>
-                            </div>
-                        </div>
-                    </div>
+                        )
+                    })}
 
 
-
-                    
                 </Slider>
             </div>
 
@@ -269,125 +252,34 @@ export default function page() {
                 </div>
 
                 <Slider {...settings2} className="relative">
-                    <div className='p-1 shadow-[0px_0px_10px_4px_rgba(204,204,204,0.8)]  '>
-                        <div className="max-w-sm bg-white border border-gray-200   ">
-                            <div>
-                                <img className='w-[100%]' src="/Images/Component1_1.jpg" alt="" />
+                    {UpsellProductArray.map((v) => {
+                        return (
+                            <div className='p-1 shadow-[0px_0px_10px_4px_rgba(204,204,204,0.8)]'>
+                                <div className="max-w-[300px] bg-white border border-gray-200">
+                                                                        
+                                    <Link href={`/productDetail/${v.slug}`}>
+                                    <div>
+                                        <img className='w-full h-[200px] object-cover' src={`${storeFilepath}${v.backImage}`} alt="" />
+                                    </div>
+                                    </Link>
+                                    <div className="p-5">
+                                        <p className="text-center font-normal">{v.productName}</p>
+                                        <h5 className='text-center text-[17px] font-medium mt-3 pb-3 border-b-1 border-gray-200'>{v.subCategory?.subCategoryName}</h5>
+                                    </div>
+                                    <div className='flex justify-center gap-5'>
+                                        <p className='text-center line-through'>{v.sellingPrice}</p>
+                                        <p className='text-center text-[#C09578]'>{v.actualPrice}</p>
+                                    </div>
+                                    <div className='grid grid-cols-[30%_70%] gap-2 mx-5 my-2'>
+                                        <button className='bg-[#F1F1F1] px-2 py-2 text-center hover:bg-[#C09578] duration-800'><FaRegHeart className='text-xl inline-block font-bold' /></button>
+                                        <button className='bg-[#F1F8F1] text-center px-2 py-2 hover:bg-[#C09578] duration-800'>Add to cart</button>
+                                    </div>
+                                </div>
                             </div>
-                            <div className="p-5">
-                                <p className=" text-center font-normal ">Nest of Tables</p>
-                                <h5 className=' text-center text-[17px] font-medium mt-3 pb-3 border-b-1 border-gray-200 '>Caroline study tables</h5>
-                            </div>
-                            <div className='flex justify-center gap-5'>
-                                <p className='text-center line-through' >
-                                    Rs.3,000
-                                </p>
-                                <p className='text-center text-[#C09578]'>
-                                    Rs.2,500
-                                </p>
-                            </div>
-                            <div className='grid grid-cols-[30%_70%] gap-2 mx-5 my-2  '>
-                                <button className='bg-[#F1F1F1] px-2 py-2 text-center hover:bg-[#C09578] duration-800 ' ><FaRegHeart className='text-xl inline-block font-bold' /></button>
-                                <button className='bg-[#F1F1F1] text-center px-2 py-2 hover:bg-[#C09578] duration-800'>Add to cart</button>
-                            </div>
-                        </div>
-                    </div>
+                        )
+                    })}
 
-                    <div className='p-1 shadow-[0px_0px_10px_4px_rgba(204,204,204,0.8)] '>
-                        <div className="max-w-sm bg-white border border-gray-200   ">
-                            <div>
-                                <img className='w-[100%]' src="/Images/Component1_1.jpg" alt="" />
-                            </div>
-                            <div className="p-5">
-                                <p className=" text-center font-normal ">Nest of Tables</p>
-                                <h5 className=' text-center text-[17px] font-medium mt-3 pb-3 border-b-1 border-gray-200 '>Caroline study tables</h5>
-                            </div>
-                            <div className='flex justify-center gap-5'>
-                                <p className='text-center line-through' >
-                                    Rs.3,000
-                                </p>
-                                <p className='text-center text-[#C09578]'>
-                                    Rs.2,500
-                                </p>
-                            </div>
-                            <div className='grid grid-cols-[30%_70%] gap-2 mx-5 my-2  '>
-                                <button className='bg-[#F1F1F1] px-2 py-2 text-center hover:bg-[#C09578] duration-800 ' ><FaRegHeart className='text-xl inline-block font-bold' /></button>
-                                <button className='bg-[#F1F1F1] text-center px-2 py-2 hover:bg-[#C09578] duration-800'>Add to cart</button>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div className='p-1 shadow-[0px_0px_10px_4px_rgba(204,204,204,0.8)] '>
-                        <div className="max-w-sm bg-white border border-gray-200   ">
-                            <div>
-                                <img className='w-[100%]' src="/Images/Component1_1.jpg" alt="" />
-                            </div>
-                            <div className="p-5">
-                                <p className=" text-center font-normal ">Nest of Tables</p>
-                                <h5 className=' text-center text-[17px] font-medium mt-3 pb-3 border-b-1 border-gray-200 '>Caroline study tables</h5>
-                            </div>
-                            <div className='flex justify-center gap-5'>
-                                <p className='text-center line-through' >
-                                    Rs.3,000
-                                </p>
-                                <p className='text-center text-[#C09578]'>
-                                    Rs.2,500
-                                </p>
-                            </div>
-                            <div className='grid grid-cols-[30%_70%] gap-2 mx-5 my-2  '>
-                                <button className='bg-[#F1F1F1] px-2 py-2 text-center hover:bg-[#C09578] duration-800 ' ><FaRegHeart className='text-xl inline-block font-bold' /></button>
-                                <button className='bg-[#F1F1F1] text-center px-2 py-2 hover:bg-[#C09578] duration-800'>Add to cart</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className='p-1 shadow-[0px_0px_10px_4px_rgba(204,204,204,0.8)] '>
-                        <div className="max-w-sm bg-white border border-gray-200   ">
-                            <div>
-                                <img className='w-[100%]' src="/Images/Component1_1.jpg" alt="" />
-                            </div>
-                            <div className="p-5">
-                                <p className=" text-center font-normal ">Nest of Tables</p>
-                                <h5 className=' text-center text-[17px] font-medium mt-3 pb-3 border-b-1 border-gray-200 '>Caroline study tables</h5>
-                            </div>
-                            <div className='flex justify-center gap-5'>
-                                <p className='text-center line-through' >
-                                    Rs.3,000
-                                </p>
-                                <p className='text-center text-[#C09578]'>
-                                    Rs.2,500
-                                </p>
-                            </div>
-                            <div className='grid grid-cols-[30%_70%] gap-2 mx-5 my-2  '>
-                                <button className='bg-[#F1F1F1] px-2 py-2 text-center hover:bg-[#C09578] duration-800 ' ><FaRegHeart className='text-xl inline-block font-bold' /></button>
-                                <button className='bg-[#F1F1F1] text-center px-2 py-2 hover:bg-[#C09578] duration-800'>Add to cart</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className='p-1 shadow-[0px_0px_10px_4px_rgba(204,204,204,0.8)] '>
-                        <div className="max-w-sm bg-white border border-gray-200   ">
-                            <div>
-                                <img className='w-[100%]' src="/Images/Component1_1.jpg" alt="" />
-                            </div>
-                            <div className="p-5">
-                                <p className=" text-center font-normal ">Nest of Tables</p>
-                                <h5 className=' text-center text-[17px] font-medium mt-3 pb-3 border-b-1 border-gray-200 '>Caroline study tables</h5>
-                            </div>
-                            <div className='flex justify-center gap-5'>
-                                <p className='text-center line-through' >
-                                    Rs.3,000
-                                </p>
-                                <p className='text-center text-[#C09578]'>
-                                    Rs.2,500
-                                </p>
-                            </div>
-                            <div className='grid grid-cols-[30%_70%] gap-2 mx-5 my-2  '>
-                                <button className='bg-[#F1F1F1] px-2 py-2 text-center hover:bg-[#C09578] duration-800 ' ><FaRegHeart className='text-xl inline-block font-bold' /></button>
-                                <button className='bg-[#F1F1F1] text-center px-2 py-2 hover:bg-[#C09578] duration-800'>Add to cart</button>
-                            </div>
-                        </div>
-                    </div>
                 </Slider>
             </div>
         </>

@@ -71,23 +71,20 @@ const categoryProductWebsite = async (req , res ) => {
 
 const viewAllProductWebsite = async (req, res) => {
     try {
-        let data = await productModal.find()
-        res.status(200).json({ message: "Fetched all the products " , data , filepath}).populate({
+        let data = await productModal.find().populate({
             path:"color",
             select:"colorName colorCode order"
         })
         .populate({
             path:"parentCategory",
-            select:"parentCategoryName parentCategoryImage order"
+            select:"parentCategoryName "
         })
         .populate({
             path:"subCategory",
-            select:"subCategoryName subCategoryImage order"
+            select:"subCategoryName "
         })
-        .populate({
-            path:"subsubCategory",
-            select:"subsubCategoryName subsubCategoryImage order"
-        })
+        
+        res.status(200).json({ message: "Fetched all the products " , data , filepath})
     }
     catch(error){
         res.error(error)

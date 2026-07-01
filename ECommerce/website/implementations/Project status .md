@@ -479,7 +479,6 @@ more fields to be added to the product model -->
     }] 
 
 3. product rating (out of 5)
-4. product stock
 
 <!-- /////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
 
@@ -487,8 +486,8 @@ website pending tasks -->
 
 1. adding more features to the product detail page -->
 
-1. Related Products🔥
-2. Upsell Product🔥
+1. Related Products ✅
+2. Upsell Product ✅
 3. adding more fields data to the product listing page ✅
 4. adding feature to  give your review on the product detail page 
 
@@ -507,17 +506,19 @@ data displaying on the offcanvas menu
 
  admin panel side task pending -->
 
- 
+ {1day}
 2. faq work , and making faq page dynamic 🔥
 3. edit products 🔥
+
+{1day}
 4. completing the dashboard 
 5. profile work done 
-6. 
 
 
 
 <!-- /////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
 
+{1 day}
 ui tasks pending -->
 1. making the site mobile responsive 
 2. making the admin responsive 
@@ -525,7 +526,7 @@ ui tasks pending -->
 4. fixing the admin panel ui 
 
 
-Admin panel tasks list for every module --> 
+Admin panel tasks list for every module -->  {1 day}
 
 colour module -->
 
